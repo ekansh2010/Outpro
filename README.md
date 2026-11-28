@@ -1,81 +1,133 @@
-# Outpro.India — Corporate Website
+<div align="center">
 
-A custom-designed, statically-generated corporate site built with Next.js,
-TypeScript and Tailwind CSS, covering Home, About, Services, Portfolio,
-Testimonials and Contact — with Blog and Careers routes stubbed in for future
-scalability.
+# 📈 Outpro.India — Corporate Website
 
-See `docs/` for the full technical documentation, database schema, user
-manual, and maintenance plan requested in the project brief.
+### Measured on numbers, not adjectives
 
-## Design direction
+*A fast, statically generated corporate site for an outsourcing and technology consulting firm, built around real proof points: operating metrics and case-study results.*
 
-The visual identity is built around Outpro's actual proof points — operating
-metrics and case-study KPIs — rather than a generic corporate template:
+![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?logo=tailwindcss&logoColor=white)
+![SEO](https://img.shields.io/badge/SEO-sitemap_%2B_robots-2ea44f)
 
-- **Palette**: ink navy, signal teal, paper white, slate and amber, defined
-  as design tokens in `tailwind.config.ts` (not default Tailwind colors).
-- **Type**: Fraunces (display) + Inter (body) + IBM Plex Mono (data/labels),
-  loaded via `next/font/google` and self-hosted at build time.
-- **Signature element**: the "Engagement Ledger" / "Capability Index" panels
-  on the homepage — an instrument-panel treatment of real client metrics,
-  reinforcing that Outpro is measured on numbers, not adjectives.
+</div>
 
-## Getting started
+---
+
+## 🏢 What is this?
+
+This is the full website for **Outpro.India**, covering everything a client or job seeker looks for: who the company is, what it does, the work it has delivered, what clients say, open roles and a way to get in touch.
+
+Instead of a generic corporate template, the design is built around **evidence**. The homepage features an "Engagement Ledger" and a "Capability Index", instrument-panel style blocks that show real client metrics such as *"invoice processing cut from 9 days to 14 hours"*.
+
+## ✨ Features
+
+| | Feature | What it means for you |
+|---|---|---|
+| 🏠 | **Home** | Hero, services overview, Capability Index, featured case studies, testimonials |
+| 🧑‍💼 | **About** | Company story, values and leadership |
+| 🛠️ | **Services** | Five service lines, each with its own detail page |
+| 📂 | **Portfolio** | Case studies with the problem, the approach and measurable results |
+| 💬 | **Testimonials** | What clients say about working with Outpro |
+| 📰 | **Blog** | Articles with their own pages |
+| 💼 | **Careers** | Open roles with a detail page for each |
+| ✉️ | **Contact form** | Validated on the server and sent to HubSpot and/or a webhook |
+| 🔎 | **SEO ready** | Per-page metadata, generated `sitemap.xml` and `robots.txt` |
+| 📊 | **Analytics** | Google Analytics 4, switched on with one environment variable |
+| ✏️ | **Easy content edits** | All text lives in typed data files, so no page code needs touching |
+
+### 🛠️ Service lines
+
+* Business Process Outsourcing
+* Technology Consulting & Engineering
+* Data & Analytics
+* Customer Experience Operations
+* Talent Augmentation
+
+## 🎨 Design direction
+
+* **Palette:** ink navy, signal teal, paper white, slate and amber, defined as design tokens in `tailwind.config.ts`
+* **Type:** Fraunces for headings, Inter for body text and IBM Plex Mono for data and labels, self-hosted with `next/font`
+* **Signature element:** the Engagement Ledger and Capability Index panels, which present client results like an instrument readout
+
+## 🧩 How it works
+
+```mermaid
+flowchart LR
+    A[🧑 Visitor] --> B[⚡ Static pages on a CDN]
+    B --> C[📝 Contact form]
+    C --> D[⚙️ /api/contact]
+    D -- validated lead --> E[🧲 HubSpot]
+    D -- validated lead --> F[🔗 Webhook / CRM]
+    G[📄 src/lib data files] -- build time --> B
+```
+
+1. Every page is **generated at build time** from the data files in `src/lib/`, so it loads instantly from a CDN.
+2. The only dynamic part is the **contact form**: the server checks every field, then forwards the lead to HubSpot and/or any webhook you configure.
+3. There is no database in this release. Moving to a CMS later only means swapping the data files.
+
+## 📁 Project Structure
+
+```
+outpro-website/
+├── src/
+│   ├── app/            # Pages: home, about, services, portfolio, testimonials, blog, careers, contact
+│   │   └── api/contact # Contact form endpoint
+│   ├── components/     # Header, footer, cards, home sections, contact form, analytics
+│   └── lib/            # Content: services, case studies, testimonials, blog, careers, company
+├── public/images/      # Photography and logos
+├── docs/               # Architecture, tech stack, database schema, user manual, maintenance plan
+└── .env.example        # Analytics, HubSpot, chat and webhook keys
+```
+
+## ⚙️ How to Run
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/ekansh2010/Outpro.git
+cd Outpro
+```
+
+2. Install and start:
 
 ```bash
 npm install
-npm run dev
+cp .env.example .env.local     # optional: analytics and contact form keys
+npm run dev                    # http://localhost:3000
 ```
 
-Open `http://localhost:3000`.
-
-To build for production:
+3. Build for production:
 
 ```bash
 npm run build
 npm start
 ```
 
-> **Note on fonts in restricted networks**: `next/font/google` fetches font
-> files from Google Fonts at build time. If you're building in an environment
-> with restricted internet access, that step will fail — it works normally in
-> any standard dev machine or CI/deploy environment (Vercel, GitHub Actions,
-> etc.) with normal internet access.
+## 📚 Documentation
 
-## Project structure
+| Document | What's inside |
+|---|---|
+| [`docs/architecture.md`](docs/architecture.md) | System overview, rendering strategy and hosting |
+| [`docs/tech-stack.md`](docs/tech-stack.md) | Every library, why it was chosen, analytics setup |
+| [`docs/database-schema.md`](docs/database-schema.md) | Data model for a future CMS or database |
+| [`docs/user-manual.md`](docs/user-manual.md) | How to edit content and connect the contact form |
+| [`docs/maintenance-plan.md`](docs/maintenance-plan.md) | Updates, backups and monitoring |
 
-```
-outpro-website/
-├── src/
-│   ├── app/            # Pages (Next.js App Router)
-│   ├── components/     # Header, Footer, cards, sections, form
-│   └── lib/            # Content: services, case studies, testimonials, team
-├── public/images/       # Static image assets (add production photography here)
-├── docs/                # Architecture, tech stack, DB schema, user manual, maintenance plan
-├── .env.example         # Analytics / CRM / newsletter integration keys
-└── package.json
-```
+## 📝 Before launch
 
-## Content editing
+* Replace the illustrative leadership names, team sizes and case-study details in `src/lib/` with the real ones
+* Add real photography and client logos (with permission) to `public/images/`
+* Set the GA4 Measurement ID and Search Console verification code
+* Set `NEXT_PUBLIC_HUBSPOT_*` or `CONTACT_FORM_WEBHOOK_URL` so contact form leads are delivered
 
-You do not need to touch any page file to update copy. See
-`docs/user-manual.md` — most edits are a one-line change in a file under
-`src/lib/`.
+---
 
-## Known items before production launch
+## 👤 Author
 
-1. **Next.js version**: pinned to `14.2.35` (the final security-patched
-   release on the 14.x line, which reached end-of-life in Oct 2025). Plan an
-   upgrade to Next.js 15.x in the first maintenance cycle — see
-   `docs/tech-stack.md` for what that upgrade touches.
-2. **Contact form**: currently simulates a submission client-side. Wire it to
-   HubSpot/Zoho/email per `docs/user-manual.md` §6 before launch.
-3. **Real photography**: `public/images/` currently only has a placeholder
-   README — swap in team photos, office photography, and client logos
-   (with permission) before launch.
-4. **GA4 / Search Console**: add your real Measurement ID and verification
-   code — see `docs/tech-stack.md` §Analytics.
-5. **Domain content**: leadership names, team sizes and case-study details
-   in `src/lib/` are illustrative placeholders written to match the brief's
-   structure — replace with Outpro.India's actual details before publishing.
+**Ekansh Singh**
+
+* GitHub: [@ekansh2010](https://github.com/ekansh2010)
+* LinkedIn: [ekansh-singh](https://www.linkedin.com/in/ekansh-singh-005887289/)
