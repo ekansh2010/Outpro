@@ -43,7 +43,7 @@ export default function ServiceCard({ service }: { service: Service }) {
   return (
     <Link
       href={`/services/${service.slug}`}
-      className="group flex flex-col justify-between border border-line bg-paper p-7 hover:border-teal transition-colors"
+      className="group flex flex-col justify-between h-full border border-line bg-paper p-7 hover:border-teal transition-colors"
     >
       <div>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" className="w-8 h-8 text-teal">

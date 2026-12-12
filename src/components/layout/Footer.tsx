@@ -6,7 +6,7 @@ const columns = [
     links: [
       { href: '/about', label: 'About us' },
       { href: '/careers', label: 'Careers' },
-      { href: '/blog', label: 'Blog' },
+      { href: '/blog', label: 'Insights' },
       { href: '/contact', label: 'Contact' },
     ],
   },
@@ -17,6 +17,7 @@ const columns = [
       { href: '/services/technology-consulting', label: 'Technology Consulting' },
       { href: '/services/data-analytics', label: 'Data & Analytics' },
       { href: '/services/customer-experience', label: 'Customer Experience' },
+      { href: '/services/talent-augmentation', label: 'Talent Augmentation' },
     ],
   },
   {

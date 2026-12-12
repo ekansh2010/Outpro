@@ -1,9 +1,19 @@
+import Link from 'next/link';
 import Button from '@/components/ui/Button';
+import { caseStudies } from '@/lib/portfolio-data';
 
 export default function Hero() {
+  // The ledger reads straight from the case studies, so the numbers can't drift from them.
+  const rows = caseStudies.map((c) => ({
+    slug: c.slug,
+    client: c.client.split(' ')[0],
+    label: c.kpis[0].label,
+    value: c.kpis[0].value,
+  }));
+
   return (
     <section className="bg-ink text-paper">
-      <div className="container-content grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-12 items-center py-20 md:py-28">
+      <div className="container-content grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-12 lg:gap-16 items-center py-20 md:py-28">
         <div>
           <p className="font-mono text-xs uppercase tracking-widest2 text-teal-soft mb-6">
             Operating partner · Est. 2014
@@ -25,31 +35,34 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="border border-paper/15 bg-ink-soft p-6 font-mono text-xs">
-          <div className="flex items-center justify-between text-paper/50 uppercase tracking-widest2 pb-4 border-b border-paper/10">
-            <span>Engagement Ledger</span>
-            <span>Live sample</span>
+        <div className="border border-paper/15 bg-ink-soft font-mono text-xs">
+          <div className="flex items-center justify-between px-6 py-4 text-paper/50 uppercase tracking-widest2 border-b border-paper/10">
+            <span>Engagement ledger</span>
+            <span className="flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-amber" aria-hidden="true" />
+              {rows.length} accounts
+            </span>
           </div>
-          <ul className="mt-4 space-y-4">
-            <li className="flex items-center justify-between">
-              <span className="text-paper/70">Meridian Freight — AP cycle time</span>
-              <span className="text-teal-soft">14h</span>
-            </li>
-            <li className="flex items-center justify-between">
-              <span className="text-paper/70">Northbridge — Migration downtime</span>
-              <span className="text-teal-soft">0h</span>
-            </li>
-            <li className="flex items-center justify-between">
-              <span className="text-paper/70">Harlow Retail — Dashboard adoption</span>
-              <span className="text-teal-soft">87%</span>
-            </li>
-            <li className="flex items-center justify-between">
-              <span className="text-paper/70">Ferrow Health — First-contact resolution</span>
-              <span className="text-teal-soft">76%</span>
-            </li>
+          <ul>
+            {rows.map((row) => (
+              <li key={row.slug} className="border-b border-paper/10 last:border-0">
+                <Link
+                  href={`/portfolio/${row.slug}`}
+                  className="group flex items-center justify-between gap-6 px-6 py-4 hover:bg-paper/[0.04] transition-colors"
+                >
+                  <span className="min-w-0">
+                    <span className="block text-paper/90">{row.client}</span>
+                    <span className="block mt-1 text-paper/45 truncate">{row.label}</span>
+                  </span>
+                  <span className="shrink-0 text-right text-sm text-teal-soft tabular-nums group-hover:text-paper transition-colors">
+                    {row.value}
+                  </span>
+                </Link>
+              </li>
+            ))}
           </ul>
-          <p className="mt-6 pt-4 border-t border-paper/10 text-paper/40 normal-case leading-relaxed">
-            Figures pulled from published case studies, refreshed each quarter.
+          <p className="px-6 py-4 border-t border-paper/10 text-paper/40 leading-relaxed">
+            Headline KPI from each published case study. Select a row to read it.
           </p>
         </div>
       </div>

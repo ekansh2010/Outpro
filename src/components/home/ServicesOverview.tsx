@@ -15,8 +15,10 @@ export default function ServicesOverview() {
         </div>
 
         <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {services.map((service) => (
-            <ServiceCard key={service.slug} service={service} />
+          {services.map((service, i) => (
+            <div key={service.slug} className={i === 0 ? 'sm:col-span-2 lg:col-span-2' : ''}>
+              <ServiceCard service={service} />
+            </div>
           ))}
         </div>
       </div>

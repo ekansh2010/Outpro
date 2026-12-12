@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import ContactForm from '@/components/ContactForm';
+import { contactDetails } from '@/lib/company-data';
 
 export const metadata: Metadata = {
   title: 'Contact | Outpro.India',
@@ -27,7 +28,7 @@ export default function ContactPage() {
             </div>
             <div>
               <p className="text-xs font-mono uppercase tracking-widest2 text-slate">Email</p>
-              <p className="mt-2 text-ink">hello@outpro.in</p>
+              <a href={`mailto:${contactDetails.email}`} className="mt-2 inline-block text-ink underline-offset-4 hover:text-teal hover:underline">{contactDetails.email}</a>
             </div>
             <div>
               <p className="text-xs font-mono uppercase tracking-widest2 text-slate">Response time</p>

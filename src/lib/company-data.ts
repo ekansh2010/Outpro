@@ -81,3 +81,9 @@ export const companyMetrics = [
   { label: 'Team members', value: '375+' },
   { label: 'Average client tenure', value: '3.6 yrs' },
 ];
+
+export const contactDetails = {
+  email: 'hello@outpro.in',
+  offices: 'Bengaluru · Pune · Remote-first delivery',
+  responseTime: 'Within one business day',
+};
