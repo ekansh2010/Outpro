@@ -16,8 +16,14 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
-  // Close the mobile menu whenever the route changes or Escape is pressed.
-  useEffect(() => setOpen(false), [pathname]);
+  // Close the mobile menu whenever the route changes (adjusted during render, not in an effect)...
+  const [menuPath, setMenuPath] = useState(pathname);
+  if (menuPath !== pathname) {
+    setMenuPath(pathname);
+    setOpen(false);
+  }
+
+  // ...or when Escape is pressed.
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
